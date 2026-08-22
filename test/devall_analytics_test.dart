@@ -5,12 +5,18 @@ import 'package:devall_analytics/src/offline_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   late List<http.Request> capturedRequests;
   late MockClient mockClient;
 
   setUp(() {
+    // Provide an in-memory SharedPreferences store so offline storage works
+    // under test without a real platform binding.
+    SharedPreferences.setMockInitialValues({});
     DevAllAnalytics.reset();
     capturedRequests = [];
     mockClient = MockClient((request) async {
