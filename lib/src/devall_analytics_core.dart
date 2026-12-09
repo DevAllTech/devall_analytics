@@ -26,7 +26,7 @@ import 'screen_tracker.dart';
 import 'session_manager.dart';
 import 'user_identity.dart';
 
-const _defaultBaseUrl = 'https://api-logs.devalltech.com.br/api/v1';
+const _defaultBaseUrl = 'https://api-analytics.devalltech.dev/api/v1';
 const _defaultBatchSize = 10;
 const _defaultFlushInterval = Duration(seconds: 30);
 const _defaultOfflineRetryInterval = Duration(minutes: 2);
