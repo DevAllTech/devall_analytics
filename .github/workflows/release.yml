@@ -1,0 +1,45 @@
+name: Release
+
+# Publica no pub.dev ao criar uma tag vX.Y.Z (ex.: git tag v0.1.2 && git push origin v0.1.2).
+#
+# Autenticação SEM token: usa OIDC do GitHub Actions. Requer habilitar o
+# "Automated publishing" na página do pacote em pub.dev:
+#   pub.dev > devall_analytics > Admin > Automated publishing > Enable publishing from GitHub Actions
+#   Repository: DevAllTech/devall_analytics   |   Tag pattern: v{{version}}
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # necessário para o OIDC do pub.dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.38.6"
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # A tag precisa bater com a "version" do pubspec.yaml.
+      - name: Verify tag matches pubspec version
+        run: |
+          VERSION=$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | head -1)
+          TAG="${GITHUB_REF_NAME#v}"
+          echo "pubspec=$VERSION tag=$TAG"
+          if [ "$VERSION" != "$TAG" ]; then
+            echo "::error::Tag ($TAG) não bate com a version do pubspec.yaml ($VERSION)."
+            exit 1
+          fi
+
+      - name: Test (gate)
+        run: flutter test
+
+      - name: Publish to pub.dev
+        run: flutter pub publish --force
