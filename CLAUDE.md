@@ -115,7 +115,7 @@ flutter pub publish      # Publicar no pub.dev
 
 ## API Endpoint
 
-- **POST** `{baseUrl}/events` (default: `https://api-logs.devalltech.com.br/api/v1/events`) - evento unico
+- **POST** `{baseUrl}/events` (default: `https://api-analytics.devalltech.dev/api/v1/events`) - evento unico
 - **POST** `{baseUrl}/events/batch` - envio em lote (2+ eventos)
 - Header: `x-project-token` com o token do projeto
 - Header: `Content-Encoding: gzip` (quando compressao habilitada)

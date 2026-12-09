@@ -1,3 +1,11 @@
+## [0.1.2] - 2026-12-08
+
+### Mudancas
+
+- **URL padrao nova**: `https://api-analytics.devalltech.dev/api/v1` (a API saiu da AWS). O dominio antigo `api-logs.devalltech.com.br` segue funcionando por ponte, mas sera desligado.
+
+---
+
 ## [0.1.1] - 2026-03-20
 
 ### Correcoes
