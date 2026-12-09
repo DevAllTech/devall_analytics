@@ -13,6 +13,7 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       id-token: write # necessário para o OIDC do pub.dev
     steps:
@@ -40,6 +41,10 @@ jobs:
 
       - name: Test (gate)
         run: flutter test
+
+      # O flutter-action não configura o token OIDC do pub.dev: sem isto o
+      # `pub publish` pede login interativo e o job fica parado (09/12/2026).
+      - uses: dart-lang/setup-dart@v1
 
       - name: Publish to pub.dev
         run: flutter pub publish --force
