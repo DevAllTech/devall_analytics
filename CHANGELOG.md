@@ -1,3 +1,11 @@
+## [0.2.0] - 2026-12-10
+
+### Mudancas
+
+- **Versao alinhada entre os SDKs**: Flutter, TypeScript (npm `devall-analytics`) e .NET (NuGet `DevAllAnalytics`) passam a ter o mesmo numero de versao, com as mesmas features e o mesmo payload. Sem mudanca de codigo neste pacote em relacao a 0.1.2.
+
+---
+
 ## [0.1.2] - 2026-12-08
 
 ### Mudancas
