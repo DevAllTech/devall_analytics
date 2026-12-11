@@ -1,5 +1,7 @@
 # devall_analytics
 
+Dashboard e planos: https://analytics.devalltech.com.br
+
 **SDK oficial do DevAll Tech Analytics para Flutter.**
 Monitore eventos, erros e comportamentos do seu aplicativo com facilidade.
 
